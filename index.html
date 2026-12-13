@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
@@ -16,22 +17,23 @@
 
         <!-- Shows player turn -->
         <div class="stats-section">
-            <h3>Score</h3>
+            <h3 class="score">Score</h3>
 
             <!-- game-play-section -->
              <div class="game-play">
                 <div class="human-turn">
-                    <p class="human-point">0</p>
+                    <p class="human-point point">0</p>
                     <p class="player">Human</p>
-                    <div class="human-image"></div>
+                    <div class="human-image"><img src="images/2.jpeg" alt="an image of scissor made from hand gesture" width="120"></div>
                 </div>
+                <div class="line"></div>
                 <div class="computer-turn">
-                    <p class="comp-point">0</p>
-                    <p class="player">Human</p>
-                    <div class="comp-image"></div>
+                    <p class="comp-point point">0</p>
+                    <p class="player">Computer</p>
+                    <div class="comp-image"><img src="images/1.jpeg" alt="an image of paper hand gesture" width="120"></div>
                 </div>
              </div>
-             <h3 class="round-winner">DRAW</h3>
+             <h3 class="round-winner">START GAME</h3>
         </div>
         <!-- play-buttons -->
          <div class="play-buttons">

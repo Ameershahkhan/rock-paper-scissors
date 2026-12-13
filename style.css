@@ -6,3 +6,47 @@ body{
     font-family: sans-serif;
 }
 
+.heading,
+.score,
+.count,
+.round-winner{
+    text-align: center;
+    color: #667eea;
+}
+
+.game-play{
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.human-turn,
+.computer-turn{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.line{
+    border-left: thick solid #667eea;
+}
+
+.play-buttons{
+    display: flex;
+    justify-content: space-around;
+}
+
+.play{
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight:500;
+}
+
+.point{
+    color: #667eea;
+    font-size: 26px;
+    font-weight: 600;
+}
