@@ -4,8 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <script src="script.js"></script>
+    <div class="container">
+        <!-- heading section -->
+        <div class="heading">
+            <h1>ROCK PAPER SCISSOR</h1>
+            <p>With ARTIFICIAL INTELLIGENCE</p>
+        </div>
+
+        <!-- Shows player turn -->
+        <div class="stats-section">
+            <h3>Score</h3>
+
+            <!-- game-play-section -->
+             <div class="game-play">
+                <div class="human-turn">
+                    <p class="human-point">0</p>
+                    <p class="player">Human</p>
+                    <div class="human-image"></div>
+                </div>
+                <div class="computer-turn">
+                    <p class="comp-point">0</p>
+                    <p class="player">Human</p>
+                    <div class="comp-image"></div>
+                </div>
+             </div>
+             <h3 class="round-winner">DRAW</h3>
+        </div>
+        <!-- play-buttons -->
+         <div class="play-buttons">
+            <button class="play">ROCK</button>
+            <button class="play">PAPER</button>
+            <button class="play">SCISSOR</button>
+         </div>
+
+         <!-- Game count -->
+          <div class="game-count">
+            <p class="count">Game Count: </p>
+          </div>
+    </div>
 </body>
 </html>
