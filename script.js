@@ -1,4 +1,12 @@
-// Step 1: get human and computer choice
+
+const humanPoint = document.querySelector(".human-point");
+const computerPoint = document.querySelector(".comp-point");
+const humanChoiceImage = document.querySelector(".human-image");
+const computerImageChoice = document.querySelector(".comp-image");
+const roundWinner = document.querySelector(".round-winner");
+const roundCounter = document.querySelector(".count");
+const humanChoiceButtons = document.querySelectorAll(".play");
+
 
 // write a function that returns the human choice between rock, paper and scissors when called
 
@@ -101,7 +109,7 @@ function playGame(){
     }
 
     
-    // when the function calls done, declare the winner who score is higher 
+    // when the function calls done, declare the winner whose score is higher 
     if (humanScore > computerScore){
         console.log("Congratulations! You Won.");
     }else {
