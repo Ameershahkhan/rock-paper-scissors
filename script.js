@@ -8,6 +8,8 @@ const roundCounter = document.querySelector(".count");
 console.log(roundCounter);
 const humanChoiceButtons = document.querySelectorAll(".play");
 let count = 0;
+let pointOfHuman = 0;
+let pointOfComputer = 0;
 // add event-listener on buttons
 
 humanChoiceButtons.forEach((button) => {
@@ -20,6 +22,8 @@ humanChoiceButtons.forEach((button) => {
         let computerChoice = getComputerChoice();
         displayChoice(computerChoice, "computer");
         
+        // increment the score by 1 of the round winner
+        findRoundWinner(humanChoice, computerChoice);
 
         count++;
         roundCounter.innerText = `Game Count: ${count}`
@@ -56,4 +60,25 @@ function getComputerChoice(){
     const choices = ["rock", "paper", "scissor"];
     let choice = Math.floor(Math.random() * choices.length);
     return choices[choice];
+}
+
+
+function findRoundWinner(humanChoice,compChoice){
+    if(humanChoice === "rock" && compChoice === "scissor" ||
+        humanChoice === "paper" && compChoice === "rock" ||
+        humanChoice === "scissor" && compChoice === "paper" 
+    ){
+        roundWinner.innerText = "YOU WON!"
+        pointOfHuman++;
+        humanPoint.innerText = pointOfHuman;
+
+    }else if(humanChoice === "scissor" && compChoice === "rock" ||
+        humanChoice === "rock" && compChoice === "paper" ||
+        humanChoice === "paper" && compChoice === "scissor" ){
+            roundWinner.innerText = "YOU LOSE!"
+            pointOfComputer++;
+            computerPoint.innerText = pointOfComputer;
+    }else{
+        roundWinner.innerText = "DRAW";
+    }
 }
