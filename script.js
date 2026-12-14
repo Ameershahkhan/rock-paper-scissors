@@ -5,15 +5,25 @@ const humanChoiceImage = document.querySelector(".human-image");
 const computerImageChoice = document.querySelector(".comp-image");
 const roundWinner = document.querySelector(".round-winner");
 const roundCounter = document.querySelector(".count");
+console.log(roundCounter);
 const humanChoiceButtons = document.querySelectorAll(".play");
-
+let count = 0;
 // add event-listener on buttons
 
 humanChoiceButtons.forEach((button) => {
     button.addEventListener("click", () => {
         // get and display the human choice
         let humanChoice = getHumanChoice(button);
-        displayHumanChoice(humanChoice);
+        displayChoice(humanChoice,"human");
+
+        // get and display the computer choice
+        let computerChoice = getComputerChoice();
+        displayChoice(computerChoice, "computer");
+        
+
+        count++;
+        roundCounter.innerText = `Game Count: ${count}`
+
     });
 });
 
@@ -24,7 +34,7 @@ function getHumanChoice(choice){
 }
 
 // display the image based on the choice
-function displayHumanChoice(choice){
+function displayChoice(choice, role){
     let num;
     if (choice === "paper"){
         num = 0;
@@ -33,5 +43,17 @@ function displayHumanChoice(choice){
     }else if(choice === "rock"){
         num = 2;
     }
-    humanChoiceImage.src = `images/${num}.jpeg`;
+    if (role==="human"){
+        humanChoiceImage.src = `images/${num}.jpeg`;
+    }else if(role==="computer"){
+        computerImageChoice.src = `images/${num}.jpeg`;
+    }
+    
+}
+
+// generate computer choice
+function getComputerChoice(){
+    const choices = ["rock", "paper", "scissor"];
+    let choice = Math.floor(Math.random() * choices.length);
+    return choices[choice];
 }
