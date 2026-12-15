@@ -5,8 +5,13 @@ const humanChoiceImage = document.querySelector(".human-image");
 const computerImageChoice = document.querySelector(".comp-image");
 const roundWinner = document.querySelector(".round-winner");
 const roundCounter = document.querySelector(".count");
-console.log(roundCounter);
 const humanChoiceButtons = document.querySelectorAll(".play");
+const winnerAnnounceDiv = document.querySelector(".winner-announce");
+const winnerText = document.querySelector(".announce-text");
+const resetButton = document.querySelector(".reset"); 
+
+winnerAnnounceDiv.hidden = true;
+
 let count = 0;
 let pointOfHuman = 0;
 let pointOfComputer = 0;
@@ -27,6 +32,13 @@ humanChoiceButtons.forEach((button) => {
 
         count++;
         roundCounter.innerText = `Game Count: ${count}`
+
+        if(count === 5){
+            humanChoiceButtons.forEach(function(button){
+                button.disabled = true;
+            });
+            announceWinner(pointOfHuman,pointOfComputer);
+        }
 
     });
 });
@@ -81,4 +93,18 @@ function findRoundWinner(humanChoice,compChoice){
     }else{
         roundWinner.innerText = "DRAW";
     }
+}
+
+function announceWinner(humanPoints, computerPoints){
+    if (humanPoints > computerPoints){
+        winnerText.innerText = "Congratulations! You won the Game."
+        winnerText.classList.add("win");
+    }else if (humanPoints < computerPoints){
+        winnerText.innerText = "Too Bad! You Lose The Game."
+        winnerText.classList.add("lose");
+    }else{
+        winnerText.innerText = "The Game resulted in DRAW."
+        winnerText.classList.add("draw");
+    }
+    winnerAnnounceDiv.hidden = false;
 }
