@@ -17,6 +17,20 @@ let pointOfHuman = 0;
 let pointOfComputer = 0;
 // add event-listener on buttons
 
+resetButton.addEventListener("click", () => {
+    winnerAnnounceDiv.hidden = true;
+    humanChoiceButtons.forEach(button => {
+        button.disabled = false;
+    });
+    count = 0;
+    pointOfComputer = 0;
+    pointOfHuman = 0;
+
+    roundCounter.innerText = "Game Count: ";
+    humanPoint.innerText = 0;
+    computerPoint.innerText = 0;
+})
+
 humanChoiceButtons.forEach((button) => {
     button.addEventListener("click", () => {
         // get and display the human choice
