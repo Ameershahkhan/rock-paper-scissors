@@ -70,6 +70,9 @@ body{
 .lose{
     color: red;
 }
+.draw{
+    color: #667eea;
+}
 .reset{
     border: none;
     border-radius: 8px;
