@@ -3,6 +3,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
     font-family: sans-serif;
 }
 
@@ -49,4 +50,33 @@ body{
     color: #667eea;
     font-size: 26px;
     font-weight: 600;
+}
+
+.winner-announce{
+    border: 2px solid green;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: azure;
+}
+
+.win,
+.lose{
+    font-size: 24px;
+    font-weight: 500;
+}
+.win{
+    color: green;
+}
+.lose{
+    color: red;
+}
+.reset{
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
 }
